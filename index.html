@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAFOLIO | CYBER-REMNANT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --neon-cyan: #00f2ff;
+            --neon-magenta: #ff00ff;
+            --neon-yellow: #f4ea07;
+            --text-gray: #b5b5b5;
+            --card-bg: rgba(20, 20, 25, 0.8);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .nav-link {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.5) 51%);
+            background-size: 100% 4px;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: rgba(5, 5, 5, 0.95);
+            border-bottom: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .nav-link {
+            color: var(--neon-cyan) !important;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-magenta) !important;
+            text-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 20px var(--neon-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--neon-magenta);
+            text-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        /* --- CARDS & SECTIONS --- */
+        .section-title {
+            color: var(--neon-cyan);
+            border-left: 5px solid var(--neon-magenta);
+            padding-left: 15px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 0;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            border-color: var(--neon-magenta);
+        }
+
+        .skill-badge {
+            background: transparent;
+            border: 1px solid var(--neon-yellow);
+            color: var(--neon-yellow);
+            padding: 5px 15px;
+            margin: 5px;
+            display: inline-block;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* --- CONTACT FORM --- */
+        .form-control {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-cyan);
+            color: white;
+            border-radius: 0;
+        }
+
+        .form-control:focus {
+            background: rgba(0, 0, 0, 0.7);
+            border-color: var(--neon-magenta);
+            color: white;
+            box-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        .cyber-btn {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            padding: 10px 30px;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .cyber-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="scanline"></div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="#">_OMELEIKY.SYS</a>
+            <button class="navbar-toggler border-cyan" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">// SOBRE_MI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">// HABILIDADES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">// PROYECTOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">// CONTACTO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title glitch">FULLSTACK DEVELOPER</h1>
+            <p class="hero-subtitle">Especialista en Soluciones de Software & Emprendimiento Digital</p>
+            <a href="#projects" class="cyber-btn mt-4">Acceder a Archivos</a>
+        </div>
+    </section>
+
+    <section id="about" class="py-5">
+        <div class="container">
+            <h2 class="section-title">01. DATA_PROFILE</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="fs-5 text-gray">
+                        Estudiante de Ingeniería de Software y emprendedor enfocado en la creación de productos tecnológicos de alto impacto. Combinando el rigor académico con la visión de negocio, desarrollo sistemas escalables y marcas digitales que conectan con el usuario final.
+                    </p>
+                    <p class="text-gray">Ubicación: Santiago, República Dominicana <br> Estado: Encriptando nuevas ideas...</p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <div class="p-4 border border-magenta" style="border: 1px dashed var(--neon-magenta);">
+                        <img src="https://via.placeholder.com/300x300/101010/00f2ff?text=USER_AVATAR" alt="Profile" class="img-fluid grayscale" style="filter: contrast(1.2) brightness(0.8);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-5 bg-black bg-opacity-50">
+        <div class="container">
+            <h2 class="section-title">02. TECH_STACK</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card cyber-card h-100 p-4">
+                        <h3>Frontend</h3>
+                        <div class="mt-3">
+                            <span class="skill-badge">HTML5/CSS3</span>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">Bootstrap 5</span>
+                            <span class="skill-badge">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card cyber-card h-100 p-4">
+                        <h3>Backend & DB</h3>
+                        <div class="mt-3">
+                            <span class="skill-badge">C# / .NET</span>
+                            <span class="skill-badge">SQL Server</span>
+                            <span class="skill-badge">Entity Framework</span>
+                            <span class="skill-badge">API REST</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card cyber-card h-100 p-4">
+                        <h3>Tools</h3>
+                        <div class="mt-3">
+                            <span class="skill-badge">Visual Studio</span>
+                            <span class="skill-badge">Git / GitHub</span>
+                            <span class="skill-badge">Figma</span>
+                            <span class="skill-badge">Azure</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5">
+        <div class="container">
+            <h2 class="section-title">03. RECENT_DEPLOYMENTS</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card cyber-card">
+                        <div class="card-body">
+                            <h4 class="color-magenta text-warning">Omely Business System</h4>
+                            <p class="text-gray">Sistema de gestión integral para la línea de productos naturales "Omely", control de inventario y análisis de costos.</p>
+                            <a href="#" class="btn btn-outline-info btn-sm rounded-0">Ver Repositorio</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card cyber-card">
+                        <div class="card-body">
+                            <h4 class="color-magenta text-warning">App Gestión Académica</h4>
+                            <p class="text-gray">Aplicación multimodal desarrollada en .NET MAUI para la organización de tareas y cálculos lógicos complejos.</p>
+                            <a href="#" class="btn btn-outline-info btn-sm rounded-0">Ver Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 mb-5">
+        <div class="container">
+            <h2 class="section-title">04. ESTABLISH_CONNECTION</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card cyber-card p-4">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label text-cyan">NOMBRE_USUARIO</label>
+                                <input type="text" class="form-control" placeholder="Escribe tu nombre...">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-cyan">EMAIL_ADDRESS</label>
+                                <input type="email" class="form-control" placeholder="nombre@dominio.com">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-cyan">MESSAGE_BODY</label>
+                                <textarea class="form-control" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="cyber-btn w-100">Enviar Transmisión</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center border-top border-secondary">
+        <p class="text-gray" style="font-size: 0.8rem;">
+            &copy; 2026 OMELEIKY | SANTIAGO, DR | SISTEMA OPERATIVO V.1.0
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Efecto simple de consola al cargar
+        window.onload = () => {
+            console.log("%c SISTEMA INICIADO ", "background: #00f2ff; color: #000; font-weight: bold;");
+            console.log("%c Cargando protocolos de seguridad... ", "color: #ff00ff;");
+        };
+    </script>
+</body>
+</html>
